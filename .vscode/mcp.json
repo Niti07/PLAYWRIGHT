@@ -1,0 +1,55 @@
+{
+  "servers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "type": "stdio"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\nitid\\files_claude"],
+      "type": "stdio"
+    },
+    "excel": {
+      "command": "cmd",
+      "args": ["/c", "npx", "--yes", "@negokaz/excel-mcp-server"],
+      "env": { "EXCEL_MCP_PAGING_CELLS_LIMIT": "4000" },
+      "type": "stdio"
+    },
+    "rest-api": {
+      "command": "npx",
+      "args": ["-y", "dkmaker-mcp-rest-api"],
+      "env": {
+        "REST_BASE_URL": "https://rahulshettyacademy.com",
+        "HEADER_Accept": "application/json"
+      },
+      "type": "stdio"
+    },
+      "github": {
+        "command": "docker",
+        "args": [
+          "run",
+          "-i",
+          "--rm",
+          "-e",
+          "GITHUB_PERSONAL_ACCESS_TOKEN",
+          "ghcr.io/github/github-mcp-server"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"
+        }
+      },
+    "mysql": {
+      "command": "uv",
+      "args": ["--directory", "C:\\Users\\nitid\\Documents\\mysql-mcp-server", "run", "python", "mysql_mcp_server.py"],
+      "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3307",
+        "MYSQL_USER": "root",
+        "MYSQL_PASSWORD": "YOUR_MYSQL_PASSWORD",
+        "MYSQL_DATABASE": "rahulshettyacademy"
+      },
+      "type": "stdio"
+    }
+  }
+}
